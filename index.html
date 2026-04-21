@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Draw Air – Gesture Drawing</title>
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- MediaPipe: the hand-tracking library from Google (loaded from internet) -->
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js"></script>
+</head>
+<body>
+
+  <!-- The main app wrapper -->
+  <div id="app">
+
+    <!-- Left panel: webcam feed -->
+    <div id="camera-panel">
+      <video id="webcam" autoplay playsinline></video>
+      <canvas id="overlay-canvas"></canvas> <!-- shows hand landmarks -->
+    </div>
+
+    <!-- Right panel: drawing canvas -->
+    <div id="draw-panel">
+      <canvas id="draw-canvas"></canvas>
+    </div>
+
+    <!-- Status bar at the top -->
+    <div id="status-bar">
+      <span id="mode-display">Mode: <strong id="mode-name">Waiting...</strong></span>
+      <div id="toolbar">
+        <button id="clear-btn">🗑 Clear</button>
+        <input type="color" id="color-picker" value="#ff4444" title="Pick color"/>
+        <label for="brush-size">Size:</label>
+        <input type="range" id="brush-size" min="2" max="40" value="8"/>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Load our own JS modules -->
+  <script type="module" src="app.js"></script>
+
+</body>
+</html>
